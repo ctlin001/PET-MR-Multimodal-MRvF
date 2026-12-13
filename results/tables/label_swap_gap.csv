@@ -1,0 +1,4 @@
+roi,n,mae_gas1lab_vs_pet1,mae_gas2lab_vs_pet2,mae_difference,lo,hi,pet_test_retest_mae,sd_model_diff,sd_pet_diff,slope_modeldiff_on_petdiff,slope_lo,slope_hi
+WB,8,3.8735,3.3764,-0.4971,-0.9364,-0.1144,0.5636,0.3034,0.7703,0.0975,-0.2166,0.401
+GM,8,3.5029,3.1626,-0.3403,-0.8284,0.0405,0.6066,0.2575,0.8068,0.1403,0.0053,0.676
+WM_deep,8,5.7372,5.1444,-0.5928,-1.0963,-0.101,0.7545,0.3211,0.9459,-0.152,-0.4742,0.1573

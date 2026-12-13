@@ -1,0 +1,40 @@
+# Copy to config.yaml (ignored by git) and fill in. Paths are relative to the repository root.
+seed: 20261130
+n_boot: 2000
+sao2: 0.98            # PLACEHOLDER unless measured
+hct: 0.43             # PLACEHOLDER unless measured
+min_roi_voxels: 100
+
+paths:
+  stanford: ..
+  derivatives: ../PET_MR/derivatives
+  reg_out: reg_out
+  pmrox_final: PMROx_final
+  gas2_prep: 05_validation/pet_gas2
+  refine_v2: invivo_refine_v2
+  g0_ckpt: baseline_results_pros/models/mrvf_baseline_noise_aware.pt
+  forward_ckpt: checkpoints/forward_gru_cleantrained_best.pt
+
+subjects:             # folder name -> short ID
+  "sub-01": "sub-01"
+  "sub-02": "sub-02"
+patients: []
+
+gesfide:              # GESFIDE file per session, null = not available
+  "sub-01": {s1: GESFIDE_s1.nii.gz, s2: GESFIDE_s2.nii.gz}
+  "sub-02": {s1: GESFIDE_s1.nii.gz, s2: null}
+
+analysis_sets:
+  test_retest_pet: ["sub-01"]
+  test_retest_mrvf: ["sub-01"]
+  loso_all: ["sub-01", "sub-02"]
+  gas2_label_training: ["sub-01"]
+a5_sensitivity_exclude: []
+
+refinement: {lambda: 1.5, mu: 0.05, steps: 800, seed: 0}
+
+rois:
+  common: [WB, GM, WM_deep, ACA_L, ACA_R, MCA_L, MCA_R, PCA_L, PCA_R]
+  regional_12: [ACA_L_GM, ACA_R_GM, MCA_L_GM, MCA_R_GM, PCA_L_GM, PCA_R_GM,
+                ACA_L_WM, ACA_R_WM, MCA_L_WM, MCA_R_WM, PCA_L_WM, PCA_R_WM]
+  ring_mm: [[0, 6], [6, 12]]
