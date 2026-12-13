@@ -50,6 +50,30 @@ Mean ± SD over 9 held-out subjects (7 cross-validation folds and 2 test subject
 | Does it follow PET voxel by voxel? | Median r = 0.22 (range 0.05 to 0.34) | Weakly |
 | Does it follow differences between people? | Slope −0.02 [−0.22, 0.11], n = 9 | Not shown |
 
+## PET/MR Multimodal MRvF: brain maps
+
+**Held-out subjects.** PET from these two subjects was not used in training. The refined maps come from MRI alone.
+
+![PET/MR Multimodal MRvF: held-out healthy subject](../results/figures/PET-MR_Multimodal_MRvF_1_heldout_healthy.png)
+
+![PET/MR Multimodal MRvF: held-out patient](../results/figures/PET-MR_Multimodal_MRvF_2_heldout_patient.png)
+
+The patient maps are an example of the output, not a clinical finding.
+
+**PET reference.** Blood flow, oxygen metabolism, oxygen extraction and SO₂ in one healthy subject.
+
+![PET/MR Multimodal MRvF: PET reference maps](../results/figures/PET-MR_Multimodal_MRvF_3_PET_reference_maps.png)
+
+**Group maps.** Oxygen extraction fraction (OEF) averaged over the 7 healthy subjects, shown on the MNI152 template. The model had seen PET from 6 of these 7 during training, so these maps illustrate the pattern and do not test accuracy.
+
+![PET/MR Multimodal MRvF: group-mean OEF](../results/figures/PET-MR_Multimodal_MRvF_4_group_mean_OEF.png)
+
+![PET/MR Multimodal MRvF: group-mean OEF slices](../results/figures/PET-MR_Multimodal_MRvF_5_group_mean_OEF_slices.png)
+
+![PET/MR Multimodal MRvF: group variability](../results/figures/PET-MR_Multimodal_MRvF_6_group_variability.png)
+
+MRvF varies much less than PET, both across the brain and between subjects. This is the same compression described above.
+
 ## 5. Interpretation
 
 The large drop in error is mostly a correction of G0's overall bias. Pulling predictions toward the average PET value is enough to achieve it, so error alone is not evidence that the network learned physiology. The within-subject regional association is, because none of the baselines produces it. The next target is a wider range of predictions, not a lower average error.

@@ -4,7 +4,7 @@ Can brain blood oxygenation measured with [¹⁵O] PET teach an MRI-only network
 
 MR vascular fingerprinting (MRvF) estimates oxygen saturation (SO₂), blood volume (CBV), vessel radius (R) and T₂ from one GESFIDE scan. A network trained only on simulated signals (**G0**) is badly biased in real brains. This project fine-tunes it with simultaneous PET/MR data, while a frozen forward model keeps its predictions consistent with the measured MRI signal.
 
-> **Status:** research in progress, small cohort (n = 9). Not for clinical use. This repository holds code and cohort-level statistics only. **No imaging, per-subject values, subject IDs, scan dates or trained weights are included.**
+> **Status:** research in progress, small cohort (n = 9). Not for clinical use. This repository holds code, cohort-level statistics and example brain-map figures. **No image data files, per-subject tables, subject IDs, scan dates or trained weights are included.**
 
 ## Workflow
 
@@ -39,6 +39,14 @@ $$L = \underbrace{|\widehat{SO_2} - SO_2^{PET}|}_{\text{PET}} + \lambda\,\underb
 
 **Refinement removes most of G0's error, but a simple recalibration removes about as much. What refinement adds is the regional pattern within each brain.**
 
+### PET/MR Multimodal MRvF: brain maps
+
+![PET/MR Multimodal MRvF: held-out healthy subject](results/figures/PET-MR_Multimodal_MRvF_1_heldout_healthy.png)
+
+*One healthy subject whose PET was not used in training. G0 SO₂ is noisy and far too low in places. Refined SO₂ is close to PET but smoother and flatter. More maps are in [`docs/findings.md`](docs/findings.md#petmr-multimodal-mrvf-brain-maps).*
+
+### Accuracy and regional pattern
+
 ![Refined vs baselines](results/figures/validation_vs_baselines.png)
 
 *LOSO, n = 9. Dots are estimates and bars are 95% bootstrap intervals.*
@@ -67,7 +75,7 @@ Everything else needs your own PET/MR data. See [`docs/reproducing.md`](docs/rep
 
 ## Data availability
 
-Human imaging data are not distributed here and `.gitignore` blocks common imaging formats. Notebooks have had all outputs removed, and subject IDs in the code are neutral placeholders (`sub-01`, …).
+Human imaging data are not distributed here. The brain maps are figures only, with identifiers removed. Imaging files stay private, and `.gitignore` blocks common imaging formats. Notebooks have had all outputs removed, and subject IDs in the code are neutral placeholders (`sub-01`, …).
 
 ## License
 
